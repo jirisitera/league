@@ -1,0 +1,42 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "league:post/cursor",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main",
+          "bilinear": false
+        },
+        {
+          "sampler_name": "Cursor",
+          "location": "league:cursor",
+          "width": 32,
+          "height": 32,
+          "bilinear": false
+        }
+      ],
+      "output": "swap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [{
+        "sampler_name": "In",
+        "target": "swap"
+      }],
+      "uniforms": {
+        "BlitConfig": [{
+          "name": "ColorModulate",
+          "type": "vec4",
+          "value": [1, 1, 1, 1]
+        }]
+      },
+      "output": "minecraft:main"
+    }
+  ]
+}

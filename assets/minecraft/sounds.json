@@ -1,0 +1,34 @@
+{
+  "ambient.underwater.loop": {
+    "replace": true,
+    "sounds": ["league:silence"]
+  },
+  "ambient.underwater.loop.additions": {
+    "replace": true,
+    "sounds": ["league:silence"]
+  },
+  "ambient.underwater.loop.additions.rare": {
+    "replace": true,
+    "sounds": ["league:silence"]
+  },
+  "ambient.underwater.loop.additions.ultra_rare": {
+    "replace": true,
+    "sounds": ["league:silence"]
+  },
+  "ambient.underwater.enter": {
+    "replace": true,
+    "sounds": ["league:silence"]
+  },
+  "ambient.underwater.exit": {
+    "replace": true,
+    "sounds": ["league:silence"]
+  },
+  "music.under_water": {
+    "replace": true,
+    "sounds": ["league:silence"]
+  },
+  "ui.hud.bubble_pop": {
+    "replace": true,
+    "sounds": ["league:silence"]
+  }
+}
