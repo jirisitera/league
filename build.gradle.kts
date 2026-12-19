@@ -15,6 +15,9 @@ dependencies {
     implementation("net.minestom:minestom:2026.12.08a-26.4")
     // logging
     implementation("org.slf4j:slf4j-simple:2.0.20")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:6.0.3")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.3")
 }
 
 java {
@@ -33,6 +36,9 @@ val pack = tasks.register<Zip>("resourcePack") {
 }
 
 tasks {
+    test {
+        useJUnitPlatform()
+    }
     jar {
         manifest {
             attributes["Main-Class"] = "com.japicraft.League"

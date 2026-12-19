@@ -1,6 +1,7 @@
 package com.japicraft;
 
 import net.minestom.server.color.Color;
+import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.EquipmentSlot;
 import net.minestom.server.entity.Player;
 import net.minestom.server.item.ItemStack;
@@ -71,6 +72,11 @@ public class InputManager {
         } else {
             updateProbe(player);
         }
+    }
+
+    static Vec cursor(Player player) {
+        State state = player.getTag(STATE);
+        return state == null ? Vec.ZERO : new Vec(state.yaw / YAW_LIMIT, state.pitch / PITCH_LIMIT, 0);
     }
 
     private static void correct(Player player, State state, float yaw, float pitch) {

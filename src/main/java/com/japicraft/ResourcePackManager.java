@@ -30,7 +30,7 @@ public class ResourcePackManager {
 
             pack = ResourcePackInfo.resourcePackInfo(
                 UUID.nameUUIDFromBytes(bytes),
-                URI.create("http://127.0.0.1:25566/pack.zip"),
+                URI.create(System.getenv().getOrDefault("LEAGUE_PACK_URL", "http://127.0.0.1:25566/pack.zip")),
                 HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(bytes))
             );
             http = HttpServer.create(new InetSocketAddress("0.0.0.0", 25566), 0);

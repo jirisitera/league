@@ -2,8 +2,6 @@ package com.japicraft;
 
 import net.kyori.adventure.key.Key;
 import net.minestom.server.MinecraftServer;
-import net.minestom.server.entity.Entity;
-import net.minestom.server.entity.EntityType;
 import net.minestom.server.entity.GameMode;
 import net.minestom.server.event.GlobalEventHandler;
 import net.minestom.server.event.inventory.InventoryPreClickEvent;
@@ -11,13 +9,15 @@ import net.minestom.server.event.player.*;
 import net.minestom.server.event.server.ServerListPingEvent;
 import net.minestom.server.instance.InstanceContainer;
 import net.minestom.server.network.packet.client.play.ClientInputPacket;
+import net.minestom.server.network.packet.client.play.ClientUseItemPacket;
+import net.minestom.server.network.packet.client.play.ClientPlayerBlockPlacementPacket;
 import net.minestom.server.network.packet.server.common.PostEffectsPacket;
 import net.minestom.server.ping.Status;
 
 import java.util.List;
 
 public class EventManager {
-    public static void register(InstanceContainer instance, ResourcePackManager pack, Entity camera) {
+    public static void register(InstanceContainer instance, ResourcePackManager pack) {
         GlobalEventHandler events = MinecraftServer.getGlobalEventHandler();
         events.addListener(AsyncPlayerConfigurationEvent.class, event -> {
             event.setSpawningInstance(instance);
@@ -35,20 +35,14 @@ public class EventManager {
             player.setInvulnerable(true);
             player.setNoGravity(true);
             player.setSilent(true);
-            var mount = new Entity(EntityType.ITEM_DISPLAY);
-            mount.setNoGravity(true);
-            player.setTag(League.MOUNT, mount);
-            mount.setInstance(instance, League.INPUT_POSITION).thenRun(() -> {
-                mount.addPassenger(player);
-                player.spectate(camera);
-                InputManager.reset(player);
-                player.sendPacket(new PostEffectsPacket(List.of(Key.key("league", "cursor"))));
-            });
+            InputManager.reset(player);
+            AvatarController.spawn(player, instance);
+            player.sendPacket(new PostEffectsPacket(List.of(Key.key("league", "cursor"))));
+            player.sendMessage(net.kyori.adventure.text.Component.text("Right-click to move your champion. Use FOV 70, FOV Effects 0%, and a 16:9 window."));
         });
         events.addListener(PlayerLoadedEvent.class, event -> {
             // reassert the detached camera after the client finishes loading the world.
-            event.getPlayer().spectate(camera);
-            InputManager.updateProbe(event.getPlayer());
+            AvatarController.loaded(event.getPlayer());
         });
         events.addListener(PlayerPacketEvent.class, event -> {
             // keep the input body mounted, including when shift is held.
@@ -57,7 +51,15 @@ public class EventManager {
                 return;
             }
             InputManager.record(event.getPlayer(), event.getPacket());
+            if (event.getPacket() instanceof ClientUseItemPacket use) {
+                // This packet carries the rotation at click time; consume it before projecting.
+                InputManager.record(event.getPlayer(), new net.minestom.server.network.packet.client.play.ClientPlayerRotationPacket(use.yaw(), use.pitch(), false, false));
+                AvatarController.click(event.getPlayer());
+            } else if (event.getPacket() instanceof ClientPlayerBlockPlacementPacket) {
+                AvatarController.click(event.getPlayer());
+            }
         });
+        events.addListener(PlayerTickEvent.class, event -> AvatarController.tick(event.getPlayer()));
         events.addListener(ServerListPingEvent.class, event -> event.setStatus(Status.builder()
             .playerInfo(Status.PlayerInfo.builder()
                 .maxPlayers(50)
@@ -72,11 +74,6 @@ public class EventManager {
         ));
         events.addListener(PlayerSwapItemEvent.class, event -> event.setCancelled(true));
         events.addListener(InventoryPreClickEvent.class, event -> event.setCancelled(true));
-        events.addListener(PlayerDisconnectEvent.class, event -> {
-            Entity mount = event.getPlayer().getTag(League.MOUNT);
-            if (mount != null) {
-                mount.remove();
-            }
-        });
+        events.addListener(PlayerDisconnectEvent.class, event -> AvatarController.disconnect(event.getPlayer()));
     }
 }

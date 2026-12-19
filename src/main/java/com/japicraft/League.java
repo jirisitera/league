@@ -6,7 +6,6 @@ import net.minestom.server.Auth;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.entity.Entity;
-import net.minestom.server.entity.EntityType;
 import net.minestom.server.instance.InstanceContainer;
 import net.minestom.server.instance.LightingChunk;
 import net.minestom.server.instance.block.Block;
@@ -18,7 +17,6 @@ import java.io.InputStream;
 
 public class League {
     public static final Pos INPUT_POSITION = new Pos(8, -28, 8);
-    public static final Pos CAMERA_POSITION = new Pos(8, 65.62, 8);
     public static final Tag<Entity> MOUNT = Tag.Transient("cursorMount");
     public static final byte[] FAVICON = League.loadIcon();
     public static final Component DESCRIPTION = Component.text("League Test Server").color(TextColor.fromHexString("#CCCCCC"));
@@ -29,11 +27,7 @@ public class League {
         ResourcePackManager pack = new ResourcePackManager();
         InstanceContainer instance = League.createWorld();
 
-        Entity camera = new Entity(EntityType.ITEM_DISPLAY);
-        camera.setNoGravity(true);
-        camera.setInstance(instance, CAMERA_POSITION);
-
-        EventManager.register(instance, pack, camera);
+        EventManager.register(instance, pack);
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             pack.stop();
@@ -47,6 +41,8 @@ public class League {
 
         instance.setChunkSupplier(LightingChunk::new);
         instance.setGenerator(unit -> {
+            // The hidden input body stays underwater as it follows the avatar.
+            unit.modifier().fillHeight(-28, -24, Block.WATER);
             unit.modifier().fillHeight(60, 61, Block.BEDROCK);
             unit.modifier().fillHeight(61, 63, Block.DIRT);
             unit.modifier().fillHeight(63, 64, Block.GRASS_BLOCK);
@@ -58,9 +54,6 @@ public class League {
             clock.pause();
         }
 
-        for (int y = 0; y < 3; y++) {
-            instance.setBlock(INPUT_POSITION.add(0, y, 0), Block.WATER);
-        }
         return instance;
     }
 
