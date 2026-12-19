@@ -3,6 +3,7 @@
 
 uniform sampler2D InSampler;
 uniform sampler2D CursorSampler;
+uniform sampler2D AttackCursorSampler;
 layout(location = 0) in vec2 texCoord;
 layout(location = 0) out vec4 fragColor;
 
@@ -39,7 +40,12 @@ void main() {
         vec2 uv = 0.5 + clamp(mouse / (2.0 * limit), -0.5, 0.5) * canvas / screenSize;
         vec2 pixel = floor((vec2(gl_FragCoord.x, screenSize.y - gl_FragCoord.y) - uv * screenSize) / max(1.0, round(screenSize.y / 540.0)));
         if (all(greaterThanEqual(pixel, vec2(0))) && all(lessThan(pixel, vec2(32)))) {
-            vec4 cursor = texelFetch(CursorSampler, ivec2(pixel), 0);
+            int mode = data(1, 19).b;
+            vec4 cursor = mode >= 64 ? texelFetch(AttackCursorSampler, ivec2(pixel), 0)
+                : texelFetch(CursorSampler, ivec2(pixel), 0);
+            if (mode >= 192) {
+                cursor.rgb *= vec3(1.0, 0.30, 0.30);
+            }
             color = mix(color, cursor.rgb, cursor.a);
         }
     }

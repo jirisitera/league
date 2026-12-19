@@ -12,12 +12,9 @@ repositories {
 
 dependencies {
     // core
-    implementation("net.minestom:minestom:2026.12.08a-26.4")
+    implementation("net.minestom:minestom:2026.12.17a-26.4.1")
     // logging
     implementation("org.slf4j:slf4j-simple:2.0.20")
-
-    testImplementation("org.junit.jupiter:junit-jupiter:6.0.3")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.3")
 }
 
 java {

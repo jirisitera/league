@@ -1,6 +1,23 @@
 {
   "pack": {
-    "description": "League",
+    "description": [
+      {
+        "color": "#FFCC00",
+        "text": "League Assets Pack\n"
+      },
+      {
+        "color": "#AAAAAA",
+        "text": "vPACK_VERSION"
+      },
+      {
+        "color": "#FFFFFF",
+        "text": " | "
+      },
+      {
+        "color": "#AAAAAA",
+        "text": "GIT_HASH"
+      }
+    ],
     "pack_format": 104,
     "min_format": 104,
     "max_format": 104

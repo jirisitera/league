@@ -1,0 +1,307 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "fallback": {
+      "model": "league:healthbar/red_1",
+      "type": "minecraft:model"
+    },
+    "cases": [
+      {
+        "when": "green_1",
+        "model": {
+          "model": "league:healthbar/green_1",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_2",
+        "model": {
+          "model": "league:healthbar/green_2",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_3",
+        "model": {
+          "model": "league:healthbar/green_3",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_4",
+        "model": {
+          "model": "league:healthbar/green_4",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_5",
+        "model": {
+          "model": "league:healthbar/green_5",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_6",
+        "model": {
+          "model": "league:healthbar/green_6",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_7",
+        "model": {
+          "model": "league:healthbar/green_7",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_8",
+        "model": {
+          "model": "league:healthbar/green_8",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_9",
+        "model": {
+          "model": "league:healthbar/green_9",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_10",
+        "model": {
+          "model": "league:healthbar/green_10",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_11",
+        "model": {
+          "model": "league:healthbar/green_11",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_12",
+        "model": {
+          "model": "league:healthbar/green_12",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_13",
+        "model": {
+          "model": "league:healthbar/green_13",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_14",
+        "model": {
+          "model": "league:healthbar/green_14",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_15",
+        "model": {
+          "model": "league:healthbar/green_15",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_16",
+        "model": {
+          "model": "league:healthbar/green_16",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_17",
+        "model": {
+          "model": "league:healthbar/green_17",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_18",
+        "model": {
+          "model": "league:healthbar/green_18",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_19",
+        "model": {
+          "model": "league:healthbar/green_19",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_20",
+        "model": {
+          "model": "league:healthbar/green_20",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "green_21",
+        "model": {
+          "model": "league:healthbar/green_21",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_1",
+        "model": {
+          "model": "league:healthbar/red_1",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_2",
+        "model": {
+          "model": "league:healthbar/red_2",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_3",
+        "model": {
+          "model": "league:healthbar/red_3",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_4",
+        "model": {
+          "model": "league:healthbar/red_4",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_5",
+        "model": {
+          "model": "league:healthbar/red_5",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_6",
+        "model": {
+          "model": "league:healthbar/red_6",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_7",
+        "model": {
+          "model": "league:healthbar/red_7",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_8",
+        "model": {
+          "model": "league:healthbar/red_8",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_9",
+        "model": {
+          "model": "league:healthbar/red_9",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_10",
+        "model": {
+          "model": "league:healthbar/red_10",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_11",
+        "model": {
+          "model": "league:healthbar/red_11",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_12",
+        "model": {
+          "model": "league:healthbar/red_12",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_13",
+        "model": {
+          "model": "league:healthbar/red_13",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_14",
+        "model": {
+          "model": "league:healthbar/red_14",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_15",
+        "model": {
+          "model": "league:healthbar/red_15",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_16",
+        "model": {
+          "model": "league:healthbar/red_16",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_17",
+        "model": {
+          "model": "league:healthbar/red_17",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_18",
+        "model": {
+          "model": "league:healthbar/red_18",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_19",
+        "model": {
+          "model": "league:healthbar/red_19",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_20",
+        "model": {
+          "model": "league:healthbar/red_20",
+          "type": "minecraft:model"
+        }
+      },
+      {
+        "when": "red_21",
+        "model": {
+          "model": "league:healthbar/red_21",
+          "type": "minecraft:model"
+        }
+      }
+    ],
+    "index": 0
+  }
+}

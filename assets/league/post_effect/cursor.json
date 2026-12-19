@@ -18,6 +18,13 @@
           "width": 32,
           "height": 32,
           "bilinear": false
+        },
+        {
+          "sampler_name": "AttackCursor",
+          "location": "league:attack_cursor",
+          "width": 32,
+          "height": 32,
+          "bilinear": false
         }
       ],
       "output": "swap"

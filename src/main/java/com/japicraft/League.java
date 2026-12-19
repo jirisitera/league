@@ -1,5 +1,7 @@
 package com.japicraft;
 
+import com.japicraft.event.EventManager;
+import com.japicraft.server.ResourcePackManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.minestom.server.Auth;
@@ -21,20 +23,6 @@ public class League {
     public static final byte[] FAVICON = League.loadIcon();
     public static final Component DESCRIPTION = Component.text("League Test Server").color(TextColor.fromHexString("#CCCCCC"));
     public static final Status.VersionInfo VERSION_INFO = new Status.VersionInfo("League", MinecraftServer.PROTOCOL_VERSION);
-
-    void main() {
-        MinecraftServer server = MinecraftServer.init(new Auth.Online());
-        ResourcePackManager pack = new ResourcePackManager();
-        InstanceContainer instance = League.createWorld();
-
-        EventManager.register(instance, pack);
-
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            pack.stop();
-            MinecraftServer.stopCleanly();
-        }));
-        server.start("0.0.0.0", 25565);
-    }
 
     private static InstanceContainer createWorld() {
         var instance = MinecraftServer.getInstanceManager().createInstanceContainer();
@@ -66,5 +54,19 @@ public class League {
         } catch (IOException e) {
             return null;
         }
+    }
+
+    void main() {
+        MinecraftServer server = MinecraftServer.init(new Auth.Offline());
+        ResourcePackManager pack = new ResourcePackManager();
+        InstanceContainer instance = League.createWorld();
+
+        EventManager.register(instance, pack);
+
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            pack.stop();
+            MinecraftServer.stopCleanly();
+        }));
+        server.start("0.0.0.0", 25565);
     }
 }
